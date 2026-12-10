@@ -23,6 +23,11 @@ def _load(name: str) -> dict:
 
 
 PROFILES = {"hawker": _load("profile.json"), "staff": _load("profile_staff.json")}
+# Demo: keep Auntie Lim's licence about 6 weeks from expiry, inside SFA's 2-month renewal window,
+# so the renewal demo never goes stale.
+if PROFILES["hawker"].get("food_stall_licence_expiry") == "auto":
+    _exp = date.today() + timedelta(days=45)
+    PROFILES["hawker"]["food_stall_licence_expiry"] = f"{_exp.day} {_exp.strftime('%b %Y')}"
 
 # Singapore public holidays 2026, including Mondays observed after Sunday holidays.
 HOLIDAYS_2026 = {
